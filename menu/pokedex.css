@@ -113,6 +113,11 @@ main.pokedex-page {
   cursor: pointer; /* 이미지 클릭 가능함을 표시 */
 }
 
+.pokemon-card-content img.pokemon-image.disabled {
+  min-height: 100px;
+  opacity: 0;
+}
+
 /* 성별 버튼 스타일 */
 .gender-button {
   position: absolute;

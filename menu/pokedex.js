@@ -32,7 +32,8 @@ async function openDB() {
 }
 
 // IndexedDB에서 이미지를 가져오는 비동기 함수
-async function getImageFromIndexedDB(pokemonId, isFront = true, formIndex = 0, genderFemale = false) {
+async function getImageFromIndexedDB(pokemon, isFront = true, formIndex = 0, genderFemale = false) {
+  const pokemonId = pokemon.id
   // Use the existing 'db' connection, do not open a new one
   if (!db) {
     console.error("DB 연결이 초기화되지 않았습니다.");
@@ -56,7 +57,6 @@ async function getImageFromIndexedDB(pokemonId, isFront = true, formIndex = 0, g
       imageKey += "-female";
     }
 
-    console.log(imageKey);
     const getRequest = objectStore.get(imageKey);
 
     getRequest.onsuccess = (event) => {
@@ -215,8 +215,11 @@ async function createPokemonCard(pokemon) {
 
   // 이미지 업데이트 함수
   const updateImage = async (isFront, formIndex, genderFemale) => {
-    const imageUrl = await getImageFromIndexedDB(pokemon.id, isFront, formIndex, genderFemale);
-    imgElement.src = imageUrl || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
+    const imageUrl = await getImageFromIndexedDB(pokemon, isFront, formIndex, genderFemale);
+    imgElement.src = imageUrl || "";
+    if (!imageUrl) {
+      imgElement.classList.add("disabled");
+    }
   };
 
   // 초기 이미지 로드
@@ -269,7 +272,7 @@ async function createPokemonCard(pokemon) {
   // 4. 성별 버튼 이벤트 리스너 및 표시 조건
   // 이미지가 로드될 때마다 성별 버튼의 존재 여부와 표시 여부를 확인
   imgElement.addEventListener("load", async () => {
-    const femaleImageUrl = await getImageFromIndexedDB(pokemon.id, true, currentFormIndex, true, null);
+    const femaleImageUrl = await getImageFromIndexedDB(pokemon, true, currentFormIndex, true, null);
     if (femaleImageUrl) {
       if (currentGenderFemale) {
         maleButton.style.display = "none";
