@@ -68,3 +68,10 @@ p {
   font-size: 0.875rem;
   margin-top: 0.5rem;
 }
+
+
+#deleteDbBtn {
+  color: #718096;
+  padding: 0.75rem 1.5rem;
+
+}
