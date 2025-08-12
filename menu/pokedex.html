@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오렌지 - 포켓몬 도감</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="./pokedex.css" />
+  </head>
+  <body>
+    <header>
+      <h1>모에몬 리덕스 오렌지에디션 3.24</h1>
+      <div class="hamburger-button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="pokedex.html">포켓몬 도감</a></li>
+        <li><a href="defense.html">방어상성</a></li>
+        <li><a href="wilds.html">야생 포켓몬</a></li>
+        <li><a href="getcha.html">포켓몬 획득 정보</a></li>
+        <li><a href="legend.html">전설의 포켓몬</a></li>
+        <li><a href="trainer.html">트레이너 정보</a></li>
+        <li><a href="item.html">아이템 변경</a></li>
+      </ul>
+    </nav>
+
+    <main class="pokedex-page">
+      <section class="search-section">
+        <h2>포켓몬 검색</h2>
+        <div class="search-controls">
+          <input type="text" id="pokemonSearchInput" placeholder="포켓몬 이름을 검색하세요..." autocomplete="off" />
+          <button id="searchButton">검색</button>
+        </div>
+        <div id="searchResults" class="pokemon-grid"></div>
+        <p id="noResultsMessage" class="hidden">검색 결과가 없습니다.</p>
+      </section>
+
+      <br />
+      <a href="../index.html">메인으로 돌아가기</a>
+    </main>
+
+    <script src="../data/type.js"></script>
+    <script src="../data/pokedex.js"></script>
+    <script src="../data/wilds.js"></script>
+    <script src="../script.js"></script>
+    <script src="pokedex.js"></script>
+  </body>
+</html>

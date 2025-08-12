@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>모에몬 리덕스 오렌지에디션</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>모에몬 리덕스 오렌지에디션 3.24</h1>
+      <div class="hamburger-button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="menu/pokedex.html">포켓몬 도감</a></li>
+        <li><a href="menu/defense.html">방어상성</a></li>
+        <li><a href="menu/wilds.html">야생 포켓몬</a></li>
+        <li><a href="menu/getcha.html">포켓몬 획득 정보</a></li>
+        <li><a href="menu/legend.html">전설의 포켓몬</a></li>
+        <li><a href="menu/trainer.html">트레이너 정보</a></li>
+        <li><a href="menu/item.html">아이템 변경</a></li>
+      </ul>
+    </nav>
+
+    <main>
+        <h2>이미지 업로드</h2>
+        <p>오렌지 에디션의 Sheet 업로드 시, 전용 스프라이트로 보입니다.</p>
+    
+        <div class="input-group">
+            <label for="imageUploadPink">Pink 업로드</label>
+            <input type="file" id="imageUploadPink" accept="image/*" />
+            <span id="fileNamePink" class="file-name"></span>
+        </div>
+        
+        <div class="input-group">
+            <label for="imageUploadRed">Red 이미지 업로드</label>
+            <input type="file" id="imageUploadRed" accept="image/*" />
+            <span id="fileNameRed" class="file-name"></span>
+        </div>
+        
+        <div class="input-group">
+            <label for="imageUploadForm">Form 이미지 업로드</label>
+            <input type="file" id="imageUploadForm" accept="image/*" />
+            <span id="fileNameForm" class="file-name"></span>
+        </div>
+    </main>
+    
+    <script>
+        // 각 파일 입력 필드에 이벤트 리스너를 추가합니다.
+        document.getElementById('imageUploadPink').addEventListener('change', function() {
+            updateUploadStatus('imageUploadPink', 'fileNamePink');
+        });
+        document.getElementById('imageUploadRed').addEventListener('change', function() {
+            updateUploadStatus('imageUploadRed', 'fileNameRed');
+        });
+        document.getElementById('imageUploadForm').addEventListener('change', function() {
+            updateUploadStatus('imageUploadForm', 'fileNameForm');
+        });
+
+        function updateUploadStatus(inputId, nameId) {
+            const input = document.getElementById(inputId);
+            const fileNameSpan = document.getElementById(nameId);
+            const label = document.querySelector(`label[for="${inputId}"]`);
+            
+            if (input.files.length > 0) {
+                fileNameSpan.textContent = input.files[0].name;
+                label.classList.add('uploaded');
+            } else {
+                fileNameSpan.textContent = '';
+                label.classList.remove('uploaded');
+            }
+        }
+    </script>
+    
+    <script src="index.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

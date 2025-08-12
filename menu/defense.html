@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오렌지 - 방어상성</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="./defense.css" />
+  </head>
+  <body>
+    <header>
+      <h1>모에몬 리덕스 오렌지에디션 3.24</h1>
+      <div class="hamburger-button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="pokedex.html">포켓몬 도감</a></li>
+        <li><a href="defense.html">방어상성</a></li>
+        <li><a href="wilds.html">야생 포켓몬</a></li>
+        <li><a href="getcha.html">포켓몬 획득 정보</a></li>
+        <li><a href="legend.html">전설의 포켓몬</a></li>
+        <li><a href="trainer.html">트레이너 정보</a></li>
+        <li><a href="item.html">아이템 변경</a></li>
+      </ul>
+    </nav>
+
+    <main class="defense-page">
+      <section class="type-selection-section">
+        <h2>방어 상성 선택</h2>
+        <div class="type-buttons-grid" id="typeButtonsContainer"></div>
+        <button class="clear-button" id="clearSelectionButton">초기화</button>
+      </section>
+
+      <section class="result-section">
+        <h2>방어 상성 결과</h2>
+
+        <div class="type-category hidden" id="weakness4x">
+          <h3>4배 약점</h3>
+          <div class="type-grid"></div>
+        </div>
+
+        <div class="type-category hidden" id="weakness2x">
+          <h3>2배 약점</h3>
+          <div class="type-grid"></div>
+        </div>
+
+        <div class="type-category hidden" id="normal1x">
+          <h3>1배 보통</h3>
+          <div class="type-grid"></div>
+        </div>
+
+        <div class="type-category hidden" id="resistance0_5x">
+          <h3>0.5배 저항</h3>
+          <div class="type-grid"></div>
+        </div>
+
+        <div class="type-category hidden" id="resistance0_25x">
+          <h3>0.25배 저항</h3>
+          <div class="type-grid"></div>
+        </div>
+
+        <div class="type-category hidden" id="immunity0x">
+          <h3>0배 무효</h3>
+          <div class="type-grid"></div>
+        </div>
+
+        <p class="empty-message" id="initialMessage">타입을 선택하면 방어 상성이 표시됩니다.</p>
+      </section>
+
+      <br />
+      <a href="../index.html">메인으로 돌아가기</a>
+    </main>
+
+    <script src="../data/type.js"></script>
+    <script src="../script.js"></script>
+
+    <script>
+      // 이 스크립트 블록은 defense.html에서만 필요한 로직을 담습니다.
+      // data.js에서 정의된 typeEffectivenessData와 allTypes 변수를 사용할 수 있습니다.
+
+      let selectedTypes = []; // 현재 선택된 타입 배열 (최대 2개)
+
+      const typeButtonsContainer = document.getElementById("typeButtonsContainer");
+      const clearSelectionButton = document.getElementById("clearSelectionButton");
+      const weakness4xGrid = document.querySelector("#weakness4x .type-grid");
+      const weakness2xGrid = document.querySelector("#weakness2x .type-grid");
+      const normal1xGrid = document.querySelector("#normal1x .type-grid");
+      const resistance0_5xGrid = document.querySelector("#resistance0_5x .type-grid");
+      const resistance0_25xGrid = document.querySelector("#resistance0_25x .type-grid");
+      const immunity0xGrid = document.querySelector("#immunity0x .type-grid");
+      const initialMessage = document.getElementById("initialMessage");
+
+      // 모든 타입 버튼 생성
+      function createTypeButtons() {
+        for (const typeKey in allTypes) {
+          const button = document.createElement("button");
+          button.classList.add("type-button", `type-${typeKey}`); // 배경색 클래스 추가
+          button.dataset.type = typeKey;
+          button.textContent = allTypes[typeKey];
+          button.addEventListener("click", () => selectType(typeKey, button));
+          typeButtonsContainer.appendChild(button);
+        }
+      }
+
+      // 타입 선택 로직
+      function selectType(typeKey, buttonElement) {
+        const index = selectedTypes.indexOf(typeKey);
+
+        if (index > -1) {
+          // 이미 선택된 타입이라면 선택 해제 (토글)
+          selectedTypes.splice(index, 1);
+          buttonElement.classList.remove("selected");
+        } else {
+          // 새로운 타입 선택
+          if (selectedTypes.length < 2) {
+            // 2개 미만이면 그냥 추가
+            selectedTypes.push(typeKey);
+            buttonElement.classList.add("selected");
+          } else {
+            // 2개 이미 선택되어 있으면, 가장 오래된 것 제거하고 새 것 추가
+            const oldTypeKey = selectedTypes.shift(); // 첫 번째 요소 제거
+            document.querySelector(`.type-button[data-type="${oldTypeKey}"]`).classList.remove("selected");
+            selectedTypes.push(typeKey); // 새 타입 추가
+            buttonElement.classList.add("selected");
+          }
+        }
+        updateResults();
+      }
+
+      // 선택 초기화 버튼 클릭 이벤트
+      clearSelectionButton.addEventListener("click", () => {
+        selectedTypes = [];
+        document.querySelectorAll(".type-button").forEach((btn) => btn.classList.remove("selected"));
+        updateResults();
+      });
+
+      // 결과 업데이트 함수
+      function updateResults() {
+        // 모든 결과 그리드를 초기화하고 숨김
+        [weakness4xGrid, weakness2xGrid, normal1xGrid, resistance0_5xGrid, resistance0_25xGrid, immunity0xGrid].forEach(
+          (grid) => (grid.innerHTML = "")
+        );
+        document.getElementById("weakness4x").classList.add("hidden");
+        document.getElementById("weakness2x").classList.add("hidden");
+        document.getElementById("normal1x").classList.add("hidden");
+        document.getElementById("resistance0_5x").classList.add("hidden");
+        document.getElementById("resistance0_25x").classList.add("hidden");
+        document.getElementById("immunity0x").classList.add("hidden");
+        initialMessage.classList.remove("hidden"); // 초기 메시지 표시
+
+        if (selectedTypes.length === 0) {
+          return; // 선택된 타입이 없으면 여기서 종료
+        }
+
+        initialMessage.classList.add("hidden"); // 타입 선택 시 초기 메시지 숨김
+
+        // 타입별 상성 계산
+        const calculatedEffectiveness = {}; // { attackType: multiplier, ... }
+
+        for (const attackType in allTypes) {
+          let finalMultiplier = 1; // 최종 배율 (기본 1배)
+
+          // 선택된 각 방어 타입에 대해 공격 상성을 곱합니다.
+          // 현재 typeEffectivenessData가 '방어 타입': { '공격 타입': 배율 } 형식이므로,
+          // defenseTypeKey를 외부 키로, attackType을 내부 키로 사용합니다.
+          selectedTypes.forEach((defenseTypeKey) => {
+            // 해당 방어 타입에 대한 공격 타입의 배율을 가져옵니다.
+            // typeEffectivenessData[defenseTypeKey]는 해당 방어 타입이 받는 피해 정의
+            // typeEffectivenessData[defenseTypeKey][attackType]는 해당 방어 타입이 특정 공격 타입에게 받는 배율
+            let defenseMultiplier = 1;
+            
+            const currentEffectivenessData = typeEffectivenessData[defenseTypeKey];
+            if (currentEffectivenessData) {
+              const defenseMultiplierByAttach = currentEffectivenessData[attackType];
+              if (defenseMultiplierByAttach !== undefined) {
+                defenseMultiplier = defenseMultiplierByAttach;
+              }
+            }
+
+            finalMultiplier *= defenseMultiplier;
+          });
+          calculatedEffectiveness[attackType] = finalMultiplier;
+        }
+
+        // 결과 분류 및 표시
+        const results = {
+          x4: [],
+          x2: [],
+          x1: [],
+          "x0.5": [],
+          "x0.25": [],
+          x0: [],
+        };
+
+        for (const attackTypeKey in calculatedEffectiveness) {
+          const multiplier = calculatedEffectiveness[attackTypeKey];
+          const typeName = allTypes[attackTypeKey]; // 한글 이름 가져오기
+
+          if (multiplier === 4) results["x4"].push({ type: typeName, key: attackTypeKey, multiplier: "x4" });
+          else if (multiplier === 2) results["x2"].push({ type: typeName, key: attackTypeKey, multiplier: "x2" });
+          else if (multiplier === 1) results["x1"].push({ type: typeName, key: attackTypeKey, multiplier: "x1" });
+          else if (multiplier === 0.5) results["x0.5"].push({ type: typeName, key: attackTypeKey, multiplier: "x0.5" });
+          else if (multiplier === 0.25) results["x0.25"].push({ type: typeName, key: attackTypeKey, multiplier: "x0.25" });
+          else if (multiplier === 0) results["x0"].push({ type: typeName, key: attackTypeKey, multiplier: "x0" });
+        }
+
+        // 결과 그리드에 타입 아이템 추가 및 섹션 표시
+        function addTypesToGrid(gridElement, typeArray) {
+          // 한글 이름으로 정렬 (가나다순)
+          typeArray.sort((a, b) => a.type.localeCompare(b.type, "ko-KR"));
+
+          if (typeArray.length > 0) {
+            gridElement.parentElement.classList.remove("hidden"); // 해당 섹션 표시
+            typeArray.forEach((item) => {
+              const div = document.createElement("div");
+              // type-item 클래스와 함께 해당 타입의 배경색 클래스도 추가
+              div.classList.add("type-item", `type-${item.key}`, "selected");
+              div.innerHTML = `<div class="type-name">${item.type}</div>`;
+              gridElement.appendChild(div);
+            });
+          } else {
+            gridElement.parentElement.classList.add("hidden"); // 해당 결과가 없으면 섹션 숨김
+          }
+        }
+
+        // 요청하신 순서대로 결과 표시: x4, x2, x0.5, x0.25, x0
+        addTypesToGrid(weakness4xGrid, results["x4"]);
+        addTypesToGrid(weakness2xGrid, results["x2"]);
+        addTypesToGrid(normal1xGrid, results["x1"]);
+        addTypesToGrid(resistance0_5xGrid, results["x0.5"]);
+        addTypesToGrid(resistance0_25xGrid, results["x0.25"]);
+        addTypesToGrid(immunity0xGrid, results["x0"]);
+      }
+
+      // 페이지 로드 시 초기화 및 타입 버튼 생성
+      document.addEventListener("DOMContentLoaded", () => {
+        createTypeButtons();
+
+        // URL에서 쿼리 파라미터 읽기
+        const urlParams = new URLSearchParams(window.location.search);
+        const typesFromUrl = urlParams.getAll("type"); // 'type'이라는 이름의 모든 파라미터 값을 배열로 가져옵니다.
+
+        if (typesFromUrl.length > 0) {
+          // URL에서 가져온 타입들을 selectedTypes 배열에 추가
+          // 단, 최대 2개까지만 처리하도록 제한할 수 있습니다.
+          selectedTypes = typesFromUrl.slice(0, 2);
+
+          // URL에서 넘어온 타입에 해당하는 버튼을 'selected' 상태로 만듭니다.
+          selectedTypes.forEach((typeKey) => {
+            const button = document.querySelector(`.type-button[data-type="${typeKey}"]`);
+            if (button) {
+              button.classList.add("selected");
+            }
+          });
+        }
+
+        updateResults(); // 초기 상태 (선택된 타입 없음)
+      });
+    </script>
+  </body>
+</html>

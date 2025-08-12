@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오렌지 - 전설의 포켓몬 획득 정보</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>모에몬 리덕스 오렌지에디션 3.24</h1>
+      <div class="hamburger-button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="pokedex.html">포켓몬 도감</a></li>
+        <li><a href="defense.html">방어상성</a></li>
+        <li><a href="wilds.html">야생 포켓몬</a></li>
+        <li><a href="getcha.html">포켓몬 획득 정보</a></li>
+        <li><a href="legend.html">전설의 포켓몬</a></li>
+        <li><a href="trainer.html">트레이너 정보</a></li>
+        <li><a href="item.html">아이템 변경</a></li>
+      </ul>
+    </nav>
+
+    <main class="legend-page">
+      <div
+        id="legendInfoDisplayArea"
+        style="
+          white-space: pre-wrap; /* 줄바꿈과 공백 유지 */
+          border: 1px solid #e0e0e0;
+          padding: 20px;
+          background-color: #fcfcfc;
+          border-radius: 8px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+          font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+          font-size: 13px;
+          line-height: 1.6;
+          overflow: hidden;
+          color: #333;
+        "
+      >
+        정보를 불러오는 중...
+      </div>
+
+      <br />
+      <a href="../index.html">메인으로 돌아가기</a>
+    </main>
+
+    <script src="../script.js"></script>
+    <script src="../data/legend.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const legendInfoDisplayArea = document.getElementById("legendInfoDisplayArea");
+
+        // data/legend.js에 정의된 legendLongTextContent 변수를 사용
+        if (legendInfoDisplayArea && typeof legendLongTextContent !== "undefined") {
+          legendInfoDisplayArea.textContent = legendLongTextContent;
+        } else {
+          console.error("legendInfoDisplayArea 요소를 찾거나 legendLongTextContent 변수를 불러올 수 없습니다.");
+          if (legendInfoDisplayArea) {
+            legendInfoDisplayArea.textContent = "전설의 포켓몬 정보를 불러오는 데 실패했습니다.";
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

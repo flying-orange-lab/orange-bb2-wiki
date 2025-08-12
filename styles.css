@@ -1,0 +1,140 @@
+/* 기본 스타일 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Malgun Gothic', sans-serif;
+    background-color: #f0f0f0;
+}
+
+/* 헤더 스타일 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #333;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.2em;
+}
+
+/* 햄버거 버튼 스타일 */
+.hamburger-button {
+    width: 30px;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.hamburger-button span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* 햄버거 버튼 클릭 시 X 모양으로 변경 (active 클래스 추가 시) */
+.hamburger-button.active span:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
+}
+
+.hamburger-button.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-button.active span:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
+}
+
+
+/* 네비게이션 메뉴 스타일 */
+.nav-menu {
+    position: fixed;
+    top: 60px; /* 헤더 높이만큼 아래에서 시작 */
+    right: -100%; /* 처음에는 화면 오른쪽에 숨김 */
+    width: 70%;
+    max-width: 300px; /* 메뉴 최대 너비 설정 */
+    height: 100%;
+    background-color: #444;
+    padding: 20px;
+    transition: right 0.4s ease-in-out;
+    z-index: 999;
+}
+
+.nav-menu.active {
+    right: 0; /* active 클래스가 추가되면 오른쪽에서 나타남 */
+}
+
+.nav-menu ul {
+    list-style: none;
+}
+
+.nav-menu ul li {
+    margin-bottom: 20px;
+}
+
+.nav-menu ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.1em;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.nav-menu ul li a:hover {
+    background-color: #555;
+}
+
+/* 메인 콘텐츠 영역 */
+main {
+    padding-top: 80px; /* 고정된 헤더 높이만큼 패딩 추가 */
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* 맨 위로 버튼 */
+.scroll-to-top-btn {
+    display: none; /* 기본적으로 숨김 */
+    position: fixed; /* 뷰포트에 고정 */
+    bottom: 20px; /* 아래에서 20px 위 */
+    right: 20px; /* 오른쪽에서 20px 안쪽 */
+    z-index: 1000; /* 다른 요소 위에 오도록 설정 */
+    background-color: #BEBEBE; /* 파란색 배경 */
+    color: white; /* 흰색 글씨 */
+    border: none;
+    border-radius: 50%; /* 원형 버튼 */
+    width: 50px; /* 버튼 너비 */
+    height: 50px; /* 버튼 높이 */
+    font-size: 1.5em; /* 화살표 크기 */
+    line-height: 50px; /* 텍스트 수직 중앙 정렬 */
+    text-align: center; /* 텍스트 수평 중앙 정렬 */
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.3s; /* 호버 및 클릭 시 애니메이션 */
+}
+
+.scroll-to-top-btn:hover {
+    background-color: #A9A9A9; /* 호버 시 색상 변경 */
+    transform: scale(1.05); /* 약간 확대 */
+}
+
+.scroll-to-top-btn:active {
+    transform: scale(0.95); /* 클릭 시 약간 축소 */
+}
