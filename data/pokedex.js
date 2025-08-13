@@ -198,7 +198,7 @@ const pokemons = [
   {
     id: 29,
     name: "nidoran-f",
-    koreanName: "니드런♀",
+    koreanName: "니드런",
     imageUrl: "29.png",
     types: ["poison"],
   },

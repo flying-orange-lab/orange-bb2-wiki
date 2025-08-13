@@ -4378,7 +4378,7 @@ const wildArea = {
         area: "모래먼지",
         encounters: [
           {
-            name: "고자(알로라)",
+            name: "고지(알로라)",
             minLv: 34,
             maxLv: 37,
             rate: 20,
@@ -10114,7 +10114,7 @@ const wildArea = {
             rate: 10,
           },
           {
-            name: "워그",
+            name: "워글",
             minLv: 59,
             maxLv: 62,
             rate: 10,
@@ -11535,7 +11535,7 @@ const wildArea = {
             rate: 4,
           },
           {
-            name: "독개구",
+            name: "독개굴",
             minLv: 66,
             maxLv: 66,
             rate: 1,
