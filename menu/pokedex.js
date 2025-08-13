@@ -33,7 +33,7 @@ async function openDB() {
 
 // IndexedDB에서 이미지를 가져오는 비동기 함수
 async function getImageFromIndexedDB(pokemon, isFront = true, formIndex = 0, genderFemale = false) {
-  const pokemonId = pokemon.id
+  const pokemonId = pokemon.id;
   // Use the existing 'db' connection, do not open a new one
   if (!db) {
     console.error("DB 연결이 초기화되지 않았습니다.");
@@ -102,6 +102,8 @@ function findPokemonLocations(pokemonName) {
           let baseName = encounter.name;
           if (baseName.startsWith("대쓰여너")) {
             baseName = "대쓰여너";
+          } else if (baseName.startsWith("안농")) {
+            baseName = "안농";
           }
           if (baseName.toLowerCase() === lowerCasePokemonName) {
             // 중복을 피하기 위해 이미 추가된 위치인지 확인
