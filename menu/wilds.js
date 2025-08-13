@@ -1,6 +1,17 @@
 // wilds_display.js
 
-document.addEventListener("DOMContentLoaded", () => {
+// 포켓볼 SVG 코드 (예시)
+const pokeballSVG = `
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2Z" stroke="#000" stroke-width="2"/>
+    <path d="M12 2L12 22" stroke="#000" stroke-width="2"/>
+    <circle cx="12" cy="12" r="4" fill="#FFF" stroke="#000" stroke-width="2"/>
+  </svg>
+`;
+
+document.addEventListener("DOMContentLoaded", async () => {
+  catchedDB = await openCatchedDB();
+
   const wildsInfoSection = document.getElementById("wildsInfoSection");
 
   // 포켓몬 한글 이름 매핑 함수 (pokedex.js 또는 data.js에 pokemon_names_ko 등의 데이터가 있다면 활용)
@@ -108,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function renderEncounterTable(container, encountersDataArray) {
+  async function renderEncounterTable(container, encountersDataArray) {
     // 기존 테이블 제거
     container.querySelectorAll(".wild-encounter-table").forEach((table) => table.remove());
 
@@ -119,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     table.innerHTML = `
             <thead>
                 <tr>
+                    <th style="width: 6%;"></th>
                     <th style="width: 40%;">이름</th>
                     <th style="width: 20%;">최소 Lv</th>
                     <th style="width: 20%;">최대 Lv</th>
@@ -129,21 +141,59 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     const tbody = table.querySelector("tbody");
 
-    encountersDataArray.forEach((areaInfo) => {
+    const caughtPokemonList = await getCaughtPokemonList();
+    const caughtIds = new Set(caughtPokemonList.map((p) => p.id));
+
+    encountersDataArray.forEach(async (areaInfo) => {
       // Area 헤더 (4칸 병합)
       const areaHeaderRow = document.createElement("tr");
-      areaHeaderRow.innerHTML = `<td colspan="4" class="area-header">${areaInfo.area}</td>`;
+      areaHeaderRow.innerHTML = `<td colspan="5" class="area-header">${areaInfo.area}</td>`;
       tbody.appendChild(areaHeaderRow);
 
       // 각 포켓몬 조우 정보
       areaInfo.encounters.forEach((encounter) => {
         const pokemonRow = document.createElement("tr");
-        pokemonRow.innerHTML = `
-                    <td>${getPokemonKoreanName(encounter.name)}</td>
-                    <td>${encounter.minLv}</td>
-                    <td>${encounter.maxLv}</td>
-                    <td>${encounter.rate}%</td>
-                `;
+        const foundPokemon = findPokemon(encounter.name);
+        if (!foundPokemon) {
+          console.log(encounter.name);
+        }
+        const pokemonId = foundPokemon.id;
+
+        const caughtStatusCell = document.createElement("td");
+        caughtStatusCell.classList.add(`caught-status-cell-${pokemonId}`);
+
+        // **잡은 포켓몬일 경우에만 SVG를 삽입하고 클릭 리스너를 추가**
+        if (caughtIds.has(pokemonId)) {
+          addStatusCell(caughtStatusCell, pokemonId);
+        }
+        pokemonRow.appendChild(caughtStatusCell);
+
+        // <td>에 클릭 리스너를 붙이기 위해 별도로 생성
+        const nameCell = document.createElement("td");
+        nameCell.textContent = getPokemonKoreanName(encounter.name);
+        nameCell.classList.add("catchable"); // CSS로 클릭 가능한 것처럼 보이게 할 클래스
+
+        // <td>에 클릭 리스너를 추가
+        nameCell.addEventListener("click", () => {
+          catchPokemon(pokemonId);
+          console.log(`${getPokemonKoreanName(encounter.name)}을(를) 잡았습니다!`);
+        });
+
+        pokemonRow.appendChild(nameCell);
+
+        // 나머지 <td> 요소들은 기존처럼 생성
+        const levelMinCell = document.createElement("td");
+        levelMinCell.textContent = encounter.minLv;
+        pokemonRow.appendChild(levelMinCell);
+
+        const levelMaxCell = document.createElement("td");
+        levelMaxCell.textContent = encounter.maxLv;
+        pokemonRow.appendChild(levelMaxCell);
+
+        const rateCell = document.createElement("td");
+        rateCell.textContent = `${encounter.rate}%`;
+        pokemonRow.appendChild(rateCell);
+
         tbody.appendChild(pokemonRow);
       });
     });
@@ -153,3 +203,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderWildsInfo(); // 페이지 로드 시 정보 렌더링
 });
+
+function findPokemon(name) {
+  let baseName = name;
+  if (baseName.startsWith("대쓰여너")) {
+    baseName = "대쓰여너";
+  } else if (baseName.startsWith("안농")) {
+    baseName = "안농";
+  }
+  const foundPokemon = pokemons.find((pokemon) => pokemon.koreanName === baseName);
+  return foundPokemon;
+}
+
+function addStatusCell(element, pokemonId) {
+  element.innerHTML = pokeballSVG;
+  element.addEventListener("click", () => {
+    releasePokemon(pokemonId);
+  });
+}
+
+function pokemonStatusAfter(pokemonId, status) {
+  const elements = document.querySelectorAll(`.caught-status-cell-${pokemonId}`);
+
+  elements.forEach((e) => {
+    if (status) {
+      addStatusCell(e, pokemonId);
+    } else {
+    e.innerHTML = "";
+    }
+  });
+}
