@@ -421,6 +421,26 @@ function openDB() {
   });
 }
 
+document.getElementById("deleteDbBtn").addEventListener("click", () => {
+  const request = indexedDB.deleteDatabase("pokemonDB");
+
+  request.onsuccess = () => {
+    console.log(`Database '${dbName}' deleted successfully.`);
+    resolve(true);
+  };
+
+  request.onerror = (event) => {
+    console.error(`Error deleting database: ${event.target.error}`);
+    reject(event.target.error);
+  };
+
+  request.onblocked = () => {
+    // 데이터베이스 연결이 아직 열려 있는 경우 발생합니다.
+    // 다른 탭에서 해당 DB를 사용 중일 수 있으므로 사용자에게 알리는 것이 좋습니다.
+    console.warn(`Database deletion blocked. Make sure all connections to '${dbName}' are closed.`);
+  };
+});
+
 function loadingOverlayEvent() {
   // 로딩 오버레이 요소 생성
   const loadingOverlay = document.createElement("div");
@@ -482,8 +502,8 @@ function loadingOverlayEvent() {
   const elements = {
     loadingOverlay: loadingOverlay,
     progressBarInner: progressBarInner,
-    progressPercentage: progressPercentage
-  }
+    progressPercentage: progressPercentage,
+  };
 
   return elements;
 }
